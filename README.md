@@ -11,15 +11,15 @@
 ## 安裝方式
 
 ```bash
-# 1. 安裝相依套件
-pip install -r requirements.txt
+# 安裝套件
+npm install
 
-# 2. 設定環境變數
+# 設定環境變數
 cp .env.example .env
 # 編輯 .env，填入你的 OpenAI API Key
 
-# 3. 執行程式
-python main.py
+# 執行
+npm start
 ```
 
 ## 專案結構
@@ -27,12 +27,11 @@ python main.py
 ```
 youbike-helper-agent/
 ├── README.md
-├── main.py                 # 主程式，註冊工具與處理對話流程
+├── main.js                   # 主程式，註冊工具與處理對話流程
 ├── tools/
-│   ├── __init__.py
-│   ├── time_tool.py        # 時間工具，回傳目前日期時間
-│   └── youbike_tool.py     # YouBike 工具，依行政區查詢站點資訊
-├── requirements.txt
+│   ├── timeTool.js           # 時間工具，回傳目前日期時間
+│   └── youbikeTool.js        # YouBike 工具，依行政區查詢站點資訊
+├── package.json
 ├── .env.example
 └── .gitignore
 ```
@@ -48,7 +47,7 @@ youbike-helper-agent/
 > get_current_time
 
 執行結果：
-> 目前時間是 2026-06-24 15:30:12。
+> 目前時間是 2026-06-24 00:50:56 (星期三)。
 
 ---
 
@@ -64,7 +63,7 @@ youbike-helper-agent/
 > area = 信義區
 
 執行結果：
-> 信義區目前有多個 YouBike 站點可以借車，例如台北101站、信義行政中心附近站點等。建議優先前往可借車數較多的站點。
+> 信義區目前有 113 個站點可以借 YouBike，共 126 個站點。建議前往可借車數較多的站點。
 
 ---
 
@@ -81,4 +80,4 @@ youbike-helper-agent/
 > area = 大安區
 
 執行結果：
-> 目前時間是 2026-06-24 15:30:12。大安區目前仍有 YouBike 可以借，部分站點仍有可借車輛，建議選擇可借數量較多的站點前往。
+> 目前時間是 2026-06-24 00:50:56 (星期三)。大安區目前仍有多個站點可以借 YouBike，建議選擇可借數量較多的站點前往。

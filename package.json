@@ -1,0 +1,14 @@
+{
+  "name": "bike-time-helper",
+  "version": "1.0.0",
+  "description": "AI 助理：整合 YouBike 站點查詢與時間工具",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.0",
+    "openai": "^4.70.0"
+  }
+}
